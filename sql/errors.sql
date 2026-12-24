@@ -10,3 +10,4 @@ VALUES (2, 1, 50);
 INSERT INTO enrollments (userID, coursID, progress)
 VALUES (2, 4, 120);
 -- ERROR 3819 (HY000): Check constraint 'enrollments_chk_1' is violated.
+zz
