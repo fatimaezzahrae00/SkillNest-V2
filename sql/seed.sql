@@ -65,3 +65,8 @@ VALUES
 ('Advanced AI Projects', 'Build advanced AI applications', 'Ahmed Said', 'en', 'avancé', 45, 4.8, 400.0, 'brouillon', 0, NULL, 3),
 
 ('Mobile UX Design', 'Design mobile user experiences', 'Omar Amrani', 'ar', 'Intermédiaire', 20, 4.2, 0.0, 'brouillon', 0, NULL, 4);
+ 
+
+
+
+ 
