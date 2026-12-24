@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS category (
     created_at DATE DEFAULT (CURRENT_DATE)
 );
 CREATE TABLE IF NOT EXISTS  courses (
-    coursID INT PRIMARY KEY AUTO_INCREMENT,
+    id INT PRIMARY KEY AUTO_INCREMENT,
     formateur VARCHAR(500) NOT NULL,
     titre VARCHAR(200) NOT NULL,
     description VARCHAR(255) DEFAULT NULL,
@@ -44,24 +44,27 @@ CREATE table users (
     duration int not null CHECK (duration > 0),
      UNIQUE (coursID, position),
       FOREIGN KEY (coursID)
-        REFERENCES courses(coursID)
+        REFERENCES courses(id)
         ON DELETE CASCADE
         ON UPDATE CASCADE
  );
-  CREATE table enrollments (
-    enrollmentID int PRIMARY KEY AUTO_INCREMENT,
-    userID int not null,
-    coursID int not null,
-    enrolled_at date DEFAULT (CURRENT_DATE),
-    progress int not null DEFAULT 0   CHECK (progress BETWEEN 0 AND 100),
-     UNIQUE (userID, coursID),
+  
+CREATE TABLE enrollments (
+    enrollmentID INT PRIMARY KEY AUTO_INCREMENT,
+    userID INT NOT NULL,
+    coursID INT NOT NULL,
+    enrolled_at DATE DEFAULT (CURRENT_DATE),
+    progress INT NOT NULL DEFAULT 0 CHECK (progress BETWEEN 0 AND 100),
+    UNIQUE (userID, coursID),
+
     FOREIGN KEY (userID)
         REFERENCES users(userID)
         ON DELETE RESTRICT
         ON UPDATE CASCADE,
 
     FOREIGN KEY (coursID)
-        REFERENCES courses(coursID)
+        REFERENCES courses(id)
         ON DELETE RESTRICT
         ON UPDATE CASCADE
-  );
+);
+

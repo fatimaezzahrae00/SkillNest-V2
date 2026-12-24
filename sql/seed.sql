@@ -69,4 +69,34 @@ VALUES
 
 
 
- 
+ INSERT INTO lessons (coursID, titre, position, duration) VALUES
+--  (Course 1)
+(1, 'Introduction to HTML', 1, 20),
+(1, 'CSS Fundamentals', 2, 25),
+(1, 'Building Your First Website', 3, 30),
+
+-- (Course 2)
+(2, 'Advanced JavaScript Concepts', 1, 30),
+(2, 'DOM Manipulation', 2, 25),
+(2, 'Async JavaScript', 3, 35),
+
+--  (Course 3)
+(3, 'Python Introduction', 1, 20),
+(3, 'Variables and Data Types', 2, 25),
+(3, 'Functions and Loops', 3, 30),
+
+--  (Course 4)
+(4, 'Introduction to PHP', 1, 20),
+(4, 'Connecting PHP to MySQL', 2, 30),
+(4, 'CRUD with PHP and MySQL', 3, 35),
+
+--  (Course 5)
+(5, 'Introduction to React', 1, 20),
+(5, 'Components and Props', 2, 25),
+(5, 'React Hooks', 3, 30),
+
+--  (Course 6)
+(6, 'What is Artificial Intelligence?', 1, 20),
+(6, 'Introduction to Machine Learning', 2, 30),
+(6, 'AI Applications', 3, 25);
+
