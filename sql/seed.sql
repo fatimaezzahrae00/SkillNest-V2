@@ -100,3 +100,43 @@ VALUES
 (6, 'Introduction to Machine Learning', 2, 30),
 (6, 'AI Applications', 3, 25);
 
+
+INSERT INTO users (nom, email, password, role) VALUES
+('Admin SkillNest', 'admin@skillnest.com', 'TEMP_HASH_ADMIN', 'admin'),
+('Sara Ali', 'sara@gmail.com', 'TEMP_HASH_SARA', 'apprenant'),
+('Omar Amrani', 'omar@gmail.com', 'TEMP_HASH_OMAR', 'apprenant'),
+('Fatima Karim', 'fatima@gmail.com', 'TEMP_HASH_FATIMA', 'apprenant'),
+('Youssef Benali', 'youssef@gmail.com', 'TEMP_HASH_YOUSSEF', 'apprenant'),
+('Nadia Saidi', 'nadia@gmail.com', 'TEMP_HASH_NADIA', 'apprenant'),
+('Ahmed Said', 'ahmed@gmail.com', 'TEMP_HASH_AHMED', 'apprenant'),
+('Karim Bennis', 'karim@gmail.com', 'TEMP_HASH_KARIM', 'apprenant'),
+('Lina Amrani', 'lina@gmail.com', 'TEMP_HASH_LINA', 'apprenant');
+
+INSERT INTO enrollments (userID, coursID, progress) VALUES
+(2, 1, 0),
+(2, 2, 25),
+(2, 3, 50),
+
+(3, 1, 100),
+(3, 2, 75),
+(3, 4, 30),
+
+(4, 1, 50),
+(4, 3, 100),
+(4, 5, 20),
+
+(5, 2, 40),
+(5, 4, 80),
+(5, 6, 0),
+
+(6, 1, 90),
+(6, 5, 60),
+
+(7, 3, 35),
+(7, 6, 100),
+
+(8, 2, 10),
+(8, 4, 50),
+
+(9, 5, 75),
+(9, 6, 25);
