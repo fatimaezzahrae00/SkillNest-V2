@@ -136,3 +136,250 @@ HAVING COUNT(*) >= 3;
 -- | Nadia Saidi    |        4 |
 -- | Karim Bennis   |        3 |
 -- +----------------+----------+
+    -- skillnest-v2
+
+
+SELECT cat.nom as category , c.titre FROM courses c INNER JOIN category cat ON c.category_id=cat.id;
+
+-- +-----------------+---------------------------+
+-- | category        | titre                     |
+-- +-----------------+---------------------------+
+-- | AI              | Introduction to AI        |
+-- | AI              | Machine Learning          |
+-- | AI              | Deep Learning             |
+-- | AI              | AI with Python            |
+-- | AI              | Advanced AI Projects      |
+-- | Architecture    | Architecture Fundamentals |
+-- | Architecture    | AutoCAD Professional      |
+-- | Architecture    | 3D Architecture Design    |
+-- | developpement   | HTML & CSS Basics         |
+-- | developpement   | JavaScript Advanced       |
+-- | developpement   | Python Fundamentals       |
+-- | developpement   | PHP and MySQL             |
+-- | developpement   | React JS                  |
+-- | Marekting       | Digital Marketing         |
+-- | Marekting       | SEO Masterclass           |
+-- | Marekting       | Social Media Strategy     |
+-- | Marekting       | Content Marketing         |
+-- | MobileAnalytics | Mobile App Development    |
+-- | MobileAnalytics | Flutter Complete Course   |
+-- | MobileAnalytics | Android Development       |
+-- | MobileAnalytics | iOS Development           |
+-- | MobileAnalytics | Mobile UX Design          |
+-- | Science         | Data Analysis             |
+-- | Science         | Statistics Basics         |
+-- | Science         | Scientific Research       |
+-- +-----------------+---------------------------+
+
+SELECT cat.nom as category , c.titre FROM courses c INNER JOIN category cat ON c.category_id=cat.id WHERE c.etat='publie' ;
+
+-- +-----------------+---------------------------+
+-- | category        | titre                     |
+-- +-----------------+---------------------------+
+-- | developpement   | HTML & CSS Basics         |
+-- | developpement   | JavaScript Advanced       |
+-- | developpement   | Python Fundamentals       |
+-- | developpement   | PHP and MySQL             |
+-- | developpement   | React JS                  |
+-- | AI              | Introduction to AI        |
+-- | AI              | Machine Learning          |
+-- | AI              | Deep Learning             |
+-- | AI              | AI with Python            |
+-- | Science         | Data Analysis             |
+-- | Science         | Statistics Basics         |
+-- | Science         | Scientific Research       |
+-- | MobileAnalytics | Mobile App Development    |
+-- | MobileAnalytics | Flutter Complete Course   |
+-- | MobileAnalytics | Android Development       |
+-- | MobileAnalytics | iOS Development           |
+-- | Marekting       | Digital Marketing         |
+-- | Marekting       | SEO Masterclass           |
+-- | Marekting       | Social Media Strategy     |
+-- | Marekting       | Content Marketing         |
+-- | Architecture    | Architecture Fundamentals |
+-- | Architecture    | AutoCAD Professional      |
+-- +-----------------+---------------------------+
+
+ SELECT cat.nom as category , c.titre FROM courses c INNER JOIN category cat ON c.category_id=cat.id WHERE c.etat='publie' ORDER BY c.titre;
+
+--  +-----------------+---------------------------+
+-- | category        | titre                     |
+-- +-----------------+---------------------------+
+-- | AI              | AI with Python            |
+-- | MobileAnalytics | Android Development       |
+-- | Architecture    | Architecture Fundamentals |
+-- | Architecture    | AutoCAD Professional      |
+-- | Marekting       | Content Marketing         |
+-- | Science         | Data Analysis             |
+-- | AI              | Deep Learning             |
+-- | Marekting       | Digital Marketing         |
+-- | MobileAnalytics | Flutter Complete Course   |
+-- | developpement   | HTML & CSS Basics         |
+-- | AI              | Introduction to AI        |
+-- | MobileAnalytics | iOS Development           |
+-- | developpement   | JavaScript Advanced       |
+-- | AI              | Machine Learning          |
+-- | MobileAnalytics | Mobile App Development    |
+-- | developpement   | PHP and MySQL             |
+-- | developpement   | Python Fundamentals       |
+-- | developpement   | React JS                  |
+-- | Science         | Scientific Research       |
+-- | Marekting       | SEO Masterclass           |
+-- | Marekting       | Social Media Strategy     |
+-- | Science         | Statistics Basics         |
+-- +-----------------+---------------------------+
+
+SELECT
+    u.nom,
+    c.titre,
+    e.progress
+FROM users u
+INNER JOIN enrollments e
+    ON u.userID = e.userID
+INNER JOIN courses c
+    ON e.coursID = c.id
+WHERE u.userID = 2;
+
+-- ---------+---------------------+----------+
+-- | nom      | titre               | progress |
+-- +----------+---------------------+----------+
+-- | Sara Ali | HTML & CSS Basics   |        0 |
+-- | Sara Ali | JavaScript Advanced |       25 |
+-- | Sara Ali | Python Fundamentals |       50 |
+-- +----------+---------------------+----------+
+
+SELECT
+    c.titre,
+    COUNT(e.enrollmentID) AS nb_inscrits
+FROM courses c
+LEFT JOIN enrollments e
+    ON c.id = e.coursID
+GROUP BY c.id, c.titre;
+
+-- +---------------------------+-------------+
+-- | titre                     | nb_inscrits |
+-- +---------------------------+-------------+
+-- | HTML & CSS Basics         |           4 |
+-- | JavaScript Advanced       |           4 |
+-- | Python Fundamentals       |           3 |
+-- | PHP and MySQL             |           3 |
+-- | React JS                  |           3 |
+-- | Introduction to AI        |           3 |
+-- | Machine Learning          |           0 |
+-- | Deep Learning             |           0 |
+-- | AI with Python            |           0 |
+-- | Data Analysis             |           0 |
+-- | Statistics Basics         |           0 |
+-- | Scientific Research       |           0 |
+-- | Mobile App Development    |           0 |
+-- | Flutter Complete Course   |           0 |
+-- | Android Development       |           0 |
+-- | iOS Development           |           0 |
+-- | Digital Marketing         |           0 |
+-- | SEO Masterclass           |           0 |
+-- | Social Media Strategy     |           0 |
+-- | Content Marketing         |           0 |
+-- | Architecture Fundamentals |           0 |
+-- | AutoCAD Professional      |           0 |
+-- | 3D Architecture Design    |           0 |
+-- | Advanced AI Projects      |           0 |
+-- | Mobile UX Design          |           0 |
+-- +---------------------------+-------------+
+
+
+SELECT
+    c.titre,
+    COALESCE(SUM(l.duration), 0) AS duree_totale
+FROM courses c
+LEFT JOIN lessons l
+    ON c.id = l.coursID
+GROUP BY c.id, c.titre;
+-- +---------------------------+--------------+
+-- | titre                     | duree_totale |
+-- +---------------------------+--------------+
+-- | HTML & CSS Basics         |           75 |
+-- | JavaScript Advanced       |           90 |
+-- | Python Fundamentals       |           75 |
+-- | PHP and MySQL             |           85 |
+-- | React JS                  |           75 |
+-- | Introduction to AI        |           75 |
+-- | Machine Learning          |            0 |
+-- | Deep Learning             |            0 |
+-- | AI with Python            |            0 |
+-- | Data Analysis             |            0 |
+-- | Statistics Basics         |            0 |
+-- | Scientific Research       |            0 |
+-- | Mobile App Development    |            0 |
+-- | Flutter Complete Course   |            0 |
+-- | Android Development       |            0 |
+-- | iOS Development           |            0 |
+-- | Digital Marketing         |            0 |
+-- | SEO Masterclass           |            0 |
+-- | Social Media Strategy     |            0 |
+-- | Content Marketing         |            0 |
+-- | Architecture Fundamentals |            0 |
+-- | AutoCAD Professional      |            0 |
+-- | 3D Architecture Design    |            0 |
+-- | Advanced AI Projects      |            0 |
+-- | Mobile UX Design          |            0 |
+-- +---------------------------+--------------+
+
+
+SELECT
+    u.nom,
+    COUNT(DISTINCT e.coursID) AS nb_cours
+FROM users u
+INNER JOIN enrollments e
+    ON u.userID = e.userID
+GROUP BY u.userID, u.nom
+HAVING COUNT(DISTINCT e.coursID) >= 2;
+
+-- +----------------+----------+
+-- | nom            | nb_cours |
+-- +----------------+----------+
+-- | Sara Ali       |        3 |
+-- | Omar Amrani    |        3 |
+-- | Fatima Karim   |        3 |
+-- | Youssef Benali |        3 |
+-- | Nadia Saidi    |        2 |
+-- | Ahmed Said     |        2 |
+-- | Karim Bennis   |        2 |
+-- | Lina Amrani    |        2 |
+-- +----------------+----------+
+
+
+SELECT c.id, c.titre, c.nombre_inscrits AS ancien_nombre, COUNT(e.enrollmentID) AS nombre_reel FROM courses c LEFT JOIN enrollments e ON c.id = e.coursID
+GROUP BY
+c.id,
+c.titre,
+c.nombre_inscrits;
+
+--     +----+---------------------------+---------------+-------------+
+-- | id | titre                     | ancien_nombre | nombre_reel |
+-- +----+---------------------------+---------------+-------------+
+-- |  1 | HTML & CSS Basics         |           120 |           4 |
+-- |  2 | JavaScript Advanced       |            85 |           4 |
+-- |  3 | Python Fundamentals       |           200 |           3 |
+-- |  4 | PHP and MySQL             |            65 |           3 |
+-- |  5 | React JS                  |            90 |           3 |
+-- |  6 | Introduction to AI        |           150 |           3 |
+-- |  7 | Machine Learning          |            70 |           0 |
+-- |  8 | Deep Learning             |            55 |           0 |
+-- |  9 | AI with Python            |            80 |           0 |
+-- | 10 | Data Analysis             |           100 |           0 |
+-- | 11 | Statistics Basics         |           130 |           0 |
+-- | 12 | Scientific Research       |            40 |           0 |
+-- | 13 | Mobile App Development    |            75 |           0 |
+-- | 14 | Flutter Complete Course   |            60 |           0 |
+-- | 15 | Android Development       |            50 |           0 |
+-- | 16 | iOS Development           |            45 |           0 |
+-- | 17 | Digital Marketing         |           180 |           0 |
+-- | 18 | SEO Masterclass           |            95 |           0 |
+-- | 19 | Social Media Strategy     |            70 |           0 |
+-- | 20 | Content Marketing         |            65 |           0 |
+-- | 21 | Architecture Fundamentals |            55 |           0 |
+-- | 22 | AutoCAD Professional      |            48 |           0 |
+-- | 23 | 3D Architecture Design    |             0 |           0 |
+-- | 24 | Advanced AI Projects      |             0 |           0 |
+-- | 25 | Mobile UX Design          |             0 |           0 |
+-- +----+---------------------------+---------------+-------------+
