@@ -1,0 +1,417 @@
+
+/* ==========================
+   GENERAL
+========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f6f7fc;
+    color: #252344;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+
+/* ==========================
+   MAIN TITLE
+========================== */
+
+body > h1 {
+    background: linear-gradient(135deg, #5145cd, #8879f5);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+    font-size: 38px;
+    letter-spacing: 1px;
+    margin-bottom: 35px;
+}
+
+
+/* ==========================
+   SECTION TITLES
+========================== */
+
+h2 {
+    text-align: center;
+    color: #29264f;
+    font-size: 25px;
+    margin: 30px 0 20px;
+}
+
+
+/* ==========================
+   CATEGORY FILTER
+========================== */
+
+form {
+    max-width: 600px;
+    margin: 0 auto 45px;
+    padding: 25px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(40, 35, 100, 0.07);
+    display: flex;
+    gap: 12px;
+}
+
+select {
+    flex: 1;
+    padding: 13px 15px;
+    border: 1px solid #deddf0;
+    border-radius: 8px;
+    background: #fafaff;
+    color: #333;
+    font-size: 15px;
+    outline: none;
+    cursor: pointer;
+}
+
+select:focus {
+    border-color: #6557dc;
+}
+
+
+/* ==========================
+   BUTTON
+========================== */
+
+button {
+    background: #5b4bd8;
+    color: white;
+    border: none;
+    padding: 13px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #4033aa;
+    transform: translateY(-2px);
+}
+
+
+/* ==========================
+   COURSES SECTION
+========================== */
+
+.courses-container {
+    width: 88%;
+    max-width: 1250px;
+    margin: 0 auto 60px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+
+/* ==========================
+   COURSE CARD
+========================== */
+
+.course-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #ecebf5;
+    box-shadow: 0 5px 20px rgba(40, 35, 100, 0.05);
+    transition: 0.3s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(40, 35, 100, 0.12);
+}
+
+.course-card h3 {
+    font-size: 20px;
+    color: #302b67;
+    margin-bottom: 15px;
+}
+
+.course-card p {
+    color: #707080;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.course-card p:nth-of-type(3) {
+    color: #5145cd;
+    font-weight: 600;
+}
+
+
+/* ==========================
+   DETAILS LINK
+========================== */
+
+.course-card a {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 18px;
+    background: #efedff;
+    color: #5145cd;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.course-card a:hover {
+    background: #5145cd;
+    color: white;
+}
+
+
+/* ==========================
+   SEPARATOR
+========================== */
+
+hr {
+    display: none;
+}
+
+
+/* ==========================
+   RESPONSIVE DESIGN
+========================== */
+
+@media (max-width: 900px) {
+    .courses-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    body > h1 {
+        font-size: 27px;
+        padding: 45px 15px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    form {
+        width: 90%;
+        flex-direction: column;
+    }
+
+    .courses-container {
+        width: 90%;
+        grid-template-columns: 1fr;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+/* COURSES GRID */
+
+.courses-container {
+    width: 88%;
+    max-width: 1250px;
+    margin: 30px auto 60px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* COURSE CARD */
+
+.course-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #e8e6f5;
+    box-shadow: 0 5px 20px rgba(40, 35, 100, 0.07);
+    transition: all 0.3s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(40, 35, 100, 0.13);
+}
+
+.course-card h3 {
+    color: #373078;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.course-card p {
+    color: #68677a;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.course-card strong {
+    color: #343052;
+}
+
+.course-card a {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 11px 18px;
+    background: #5b4bd8;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.course-card a:hover {
+    background: #4033aa;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .courses-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .courses-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* ==========================
+   COURSE DETAILS
+========================== */
+
+.container {
+    width: 88%;
+    max-width: 1100px;
+    margin: 50px auto;
+}
+
+.course-details {
+    background: white;
+    padding: 40px;
+    border-radius: 18px;
+    border: 1px solid #ecebf5;
+    box-shadow: 0 5px 25px rgba(40, 35, 100, 0.07);
+    margin-bottom: 35px;
+}
+
+.course-details .category {
+    display: inline-block;
+    background: #efedff;
+    color: #5145cd;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.course-details h1 {
+    color: #373078;
+    font-size: 30px;
+    margin: 18px 0;
+}
+
+.course-details p {
+    color: #707080;
+    margin: 13px 0;
+}
+
+.course-details strong {
+    color: #343052;
+}
+
+
+/* ==========================
+   LESSONS
+========================== */
+
+.lesson-card {
+    background: white;
+    padding: 22px;
+    margin: 18px 0;
+    border-radius: 12px;
+    border: 1px solid #ecebf5;
+    border-left: 5px solid #5145cd;
+    box-shadow: 0 3px 12px rgba(40, 35, 100, 0.05);
+    transition: 0.3s;
+}
+
+.lesson-card:hover {
+    transform: translateX(5px);
+}
+
+.lesson-card h3 {
+    color: #373078;
+    font-size: 18px;
+}
+
+.lesson-card p {
+    color: #777;
+    margin-top: 8px;
+}
+
+.no-lessons {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    color: #777;
+}
+
+
+/* ==========================
+   BACK BUTTON
+========================== */
+
+.btn {
+    display: inline-block;
+    background: #5145cd;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 25px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #4033aa;
+    transform: translateY(-2px);
+}
+
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .course-details {
+        padding: 22px;
+    }
+
+    .course-details h1 {
+        font-size: 23px;
+    }
+}
