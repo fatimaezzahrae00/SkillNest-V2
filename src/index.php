@@ -46,10 +46,13 @@ $courses = $stmt->fetchAll();
 <head>
     <meta charset="UTF-8">
     <title>SkillNest - Catalogue</title>
-     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style.css?v=4">
 </head>
 <body>
-
+   <nav class="auth-nav">
+    <a href="register.php">Créer un compte</a>
+    <a href="login.php">Se connecter</a>
+</nav>
 <h1>Bienvenue sur SkillNest</h1>
 
 <h2>Filtrer par catégorie</h2>

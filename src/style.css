@@ -415,3 +415,84 @@ hr {
         font-size: 23px;
     }
 }
+
+
+/* ==========================
+   REGISTER FORM
+========================== */
+
+.register-container {
+    width: 90%;
+    max-width: 500px;
+    margin: 60px auto;
+}
+
+.register-container .course-details {
+    padding: 35px;
+}
+
+.register-container h1 {
+    text-align: center;
+    color: #5145cd;
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+.register-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 20px 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.register-container input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #deddf0;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.register-container input:focus {
+    border-color: #5145cd;
+}
+
+.register-container button {
+    width: 100%;
+}
+
+.register-container .message {
+    text-align: center;
+    color: #5145cd;
+    font-weight: 600;
+}
+
+.register-container a {
+    color: #5145cd;
+    font-weight: 600;
+    text-decoration: none;
+}
+.auth-nav {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    padding: 20px 6%;
+    background: white;
+}
+
+.auth-nav a {
+    text-decoration: none;
+    color: #5145cd;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 8px;
+}
+
+.auth-nav a:last-child {
+    background: #5145cd;
+    color: white;
+}
