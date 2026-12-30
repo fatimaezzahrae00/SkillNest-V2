@@ -496,3 +496,63 @@ hr {
     background: #5145cd;
     color: white;
 }
+
+
+
+
+/* LOGIN PAGE */
+
+.login-container {
+    width: 90%;
+    max-width: 500px;
+    margin: 60px auto;
+}
+
+.login-container .course-details {
+    padding: 35px;
+}
+
+.login-container h1 {
+    text-align: center;
+    color: #5145cd;
+    margin-bottom: 25px;
+}
+
+.login-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 20px 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #deddf0;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.login-container input:focus {
+    outline: none;
+    border-color: #5145cd;
+}
+
+.login-container button {
+    width: 100%;
+}
+
+.login-container .message {
+    text-align: center;
+    color: #5145cd;
+    font-weight: 600;
+}
+
+.login-container a {
+    color: #5145cd;
+    text-decoration: none;
+    font-weight: 600;
+}

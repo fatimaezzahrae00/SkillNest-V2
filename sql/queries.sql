@@ -348,7 +348,9 @@ HAVING COUNT(DISTINCT e.coursID) >= 2;
 -- +----------------+----------+
 
 
-SELECT c.id, c.titre, c.nombre_inscrits AS ancien_nombre, COUNT(e.enrollmentID) AS nombre_reel FROM courses c LEFT JOIN enrollments e ON c.id = e.coursID
+SELECT c.id, c.titre, c.nombre_inscrits AS ancien_nombre, COUNT(e.enrollmentID) AS nombre_reel FROM courses c 
+LEFT JOIN enrollments e 
+ON c.id = e.coursID
 GROUP BY
 c.id,
 c.titre,
